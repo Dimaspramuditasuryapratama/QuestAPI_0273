@@ -4,4 +4,8 @@
     <string name="alamat">Alamat Siswa*</string>
     <string name="telpon">Telpon Siswa*</string>
     <string name="btn_submit">Submit</string>
+    <string name="detail_siswa">Detail Siswa</string>
+    <string name="edit_siswa">Edit Siswa</string>
+    <string name="update">Edit</string>
+    <string name="delete">Hapus</string>
 </resources>
