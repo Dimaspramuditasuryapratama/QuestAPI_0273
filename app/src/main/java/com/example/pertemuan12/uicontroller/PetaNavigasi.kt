@@ -53,5 +53,15 @@ fun HostNavigasi(
                 navigateBack = { navController.navigateUp() }
             )
         }
+        // Route untuk Edit
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) { type = NavType.IntType })
+        ) {
+            HalamanEdit(
+                navigateBack = { navController.navigateUp() },
+                onNavigateUp = { navController.navigateUp() }
+            )
+        }
     }
 }
