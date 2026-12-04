@@ -3,9 +3,11 @@ package com.example.pertemuan12.uicontroller.route
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.pertemuan12.uicontroller.view.HalamanEntry
 import com.example.pertemuan12.uicontroller.view.HalamanHome
 
@@ -26,7 +28,11 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HalamanHome(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                // Tambahan: Navigasi ke Detail membawa ID
+                navigateToItemUpdate = { id ->
+                    navController.navigate("${DestinasiDetail.route}/$id")
+                }
             )
         }
         composable(DestinasiEntry.route) {
@@ -34,5 +40,5 @@ fun HostNavigasi(
                 navigateBack = { navController.navigateUp() }
             )
         }
-    }
+}
 }
