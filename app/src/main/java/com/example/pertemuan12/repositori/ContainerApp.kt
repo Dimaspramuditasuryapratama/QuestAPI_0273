@@ -23,7 +23,7 @@ class ContainerApp {
 
     private val retrofit = Retrofit.Builder()
         // Sesuaikan URL dengan folder umyTI
-        .baseUrl("http://10.0.2.2/umyTI/")
+        .baseUrl("http://192.168.1.48/umyTI/")
         .client(okHttpClient)
         .addConverterFactory(json.asConverterFactory(contentType)) // Gunakan ini, bukan Gson
         .build()
