@@ -42,5 +42,16 @@ fun HostNavigasi(
                 navigateBack = { navController.navigateUp() }
             )
         }
-}
+        // Route untuk Detail
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) { type = NavType.IntType })
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getInt(DestinasiDetail.itemIdArg) ?: 0
+            HalamanDetail(
+                navigateToEdit = { navController.navigate("${DestinasiEdit.route}/$it") },
+                navigateBack = { navController.navigateUp() }
+            )
+        }
+    }
 }
