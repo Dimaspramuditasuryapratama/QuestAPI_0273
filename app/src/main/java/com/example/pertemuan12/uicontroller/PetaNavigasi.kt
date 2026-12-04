@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.pertemuan12.uicontroller.view.HalamanDetail
+import com.example.pertemuan12.uicontroller.view.HalamanEdit
 import com.example.pertemuan12.uicontroller.view.HalamanEntry
 import com.example.pertemuan12.uicontroller.view.HalamanHome
 
