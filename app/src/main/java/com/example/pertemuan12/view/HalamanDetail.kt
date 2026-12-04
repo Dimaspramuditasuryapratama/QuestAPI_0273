@@ -136,6 +136,20 @@ fun DetailDataSiswa(siswa: DataSiswa, modifier: Modifier = Modifier) {
                 .padding(dimensionResource(id = R.dimen.padding_medium)),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
         ) {
-             }
+            BarisDetailData(labelResID = R.string.nama, itemDetail = siswa.nama)
+            BarisDetailData(labelResID = R.string.alamat, itemDetail = siswa.alamat)
+            BarisDetailData(labelResID = R.string.telpon, itemDetail = siswa.telpon)
+        }
+    }
+}
+
+@Composable
+private fun BarisDetailData(
+    labelResID: Int, itemDetail: String, modifier: Modifier = Modifier
+) {
+    Row(modifier = modifier) {
+        Text(text = stringResource(labelResID))
+        Spacer(modifier = Modifier.weight(1f))
+        Text(text = itemDetail, fontWeight = FontWeight.Bold)
     }
 }
