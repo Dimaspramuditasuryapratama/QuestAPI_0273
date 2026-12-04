@@ -12,4 +12,7 @@ interface ServiceApiSiswa {
     @POST("insertTM.php")
     suspend fun postSiswa(@Body dataSiswa: DataSiswa): Response<Void>
 
-    }
+    // --- TAMBAHKAN KODE DI BAWAH INI ---
+    @GET("baca1teman.php")
+    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
+}
