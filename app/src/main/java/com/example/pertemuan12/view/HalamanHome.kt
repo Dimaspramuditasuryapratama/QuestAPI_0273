@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -26,11 +27,18 @@ import com.example.pertemuan12.uicontroller.viewmodel.StatusUiSiswa
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HalamanHome(
-    navigateToItemEntry: () -> Unit, // Note 1.1
+    navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    // ✅ TAMBAHKAN DI SINI: Memanggil loadSiswa() setiap kali layar Home dibuka
+    LaunchedEffect(Unit) {
+        viewModel.loadSiswa()
+    }
+
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
@@ -42,7 +50,7 @@ fun HalamanHome(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = navigateToItemEntry, // Note 1.2
+                onClick = navigateToItemEntry,
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
             ) {
@@ -59,7 +67,7 @@ fun HalamanHome(
             modifier = modifier
                 .padding(innerPadding)
                 .fillMaxSize(),
-            onSiswaClick = { /* Navigasi ke Detail minggu depan */ }
+            onSiswaClick = navigateToItemUpdate
         )
     }
 }
@@ -69,16 +77,19 @@ fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier,
-    onSiswaClick: (Int) -> Unit // Note 2.3
+    onSiswaClick: (Int) -> Unit
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
+        // ❌ LaunchedEffect SUDAH DIHAPUS DARI SINI (karena sudah pindah ke HalamanHome)
+        // Ini mencegah error "viewModel tidak dikenali"
+
         when (statusUiSiswa) {
             is StatusUiSiswa.Loading -> LoadingScreen()
             is StatusUiSiswa.Success -> {
-                // --- INI BAGIAN TAMBAHAN PENTING (FITUR KOSONG) ---
+                // --- FITUR KOSONG ---
                 if (statusUiSiswa.siswa.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
@@ -90,7 +101,7 @@ fun HomeBody(
                 } else {
                     DaftarSiswa(
                         itemSiswa = statusUiSiswa.siswa,
-                        onSiswaClick = onSiswaClick // Note 2.5
+                        onSiswaClick = onSiswaClick
                     )
                 }
                 // --------------------------------------------------
@@ -124,7 +135,7 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
-    onSiswaClick: (Int) -> Unit, // Note 2.1
+    onSiswaClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
@@ -133,7 +144,7 @@ fun DaftarSiswa(
                 siswa = person,
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen.padding_small))
-                    .clickable { onSiswaClick(person.id) } // Note 2.2
+                    .clickable { onSiswaClick(person.id) }
             )
         }
     }
