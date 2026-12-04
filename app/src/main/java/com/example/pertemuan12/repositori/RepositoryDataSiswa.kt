@@ -9,7 +9,8 @@ interface RepositoryDataSiswa {
     suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
     // Tambahan untuk Pertemuan 13
     suspend fun getSatuSiswa(id: Int): DataSiswa
-   }
+    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
+}
 
 class JaringanRepositoryDataSiswa(
     private val serviceApiSiswa: ServiceApiSiswa
@@ -22,4 +23,7 @@ class JaringanRepositoryDataSiswa(
     override suspend fun getSatuSiswa(id: Int): DataSiswa =
         serviceApiSiswa.getSatuSiswa(id)
 
-  }
+    override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
+
+ }
