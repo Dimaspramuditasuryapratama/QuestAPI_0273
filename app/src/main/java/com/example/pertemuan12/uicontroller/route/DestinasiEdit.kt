@@ -5,4 +5,6 @@ import com.example.pertemuan12.R
 object DestinasiEdit {
     val route = "edit_siswa"
     val routeWithArgs = "$route/{id}"
-   }
+    val itemIdArg = "id"
+    val titleRes = R.string.edit_siswa
+}
